@@ -1,7 +1,5 @@
 # EasySMB Configuration
 
-![EasySMB User Interface](screenshot.png)
-
 Setting up EasySMB is incredibly simple because it completely ignores complex things like binding to specific Wi-Fi SSIDs or worrying about subnets. It just cares about one thing: **is the server online?**
 
 ## Adding Shares

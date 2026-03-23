@@ -1,7 +1,5 @@
 # EasySMB Architecture
 
-![EasySMB User Interface](screenshot.png)
-
 If you're curious about how EasySMB works under the hood, here's a quick breakdown. It's essentially two main parts bundled together using Tauri: a Rust background service and a React frontend.
 
 ## 1. The Rust Backend

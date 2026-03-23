@@ -1,7 +1,5 @@
 # Security & Privacy
 
-![EasySMB User Interface](screenshot.png)
-
 Since this works directly with your personal networks and file servers, I want to be entirely transparent about what the app does—and more importantly, what it *doesn't* do.
 
 ## Passwords

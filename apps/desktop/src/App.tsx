@@ -82,11 +82,10 @@ export default function App() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium transition-all duration-200 group relative ${
-                    isActive
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium transition-all duration-200 group relative ${isActive
                       ? "bg-primary/15 text-primary shadow-sm"
                       : "text-sidebarFg/60 hover:text-sidebarFg hover:bg-sidebarMuted/50"
-                  }`}
+                    }`}
                 >
                   {isActive && (
                     <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 bg-primary rounded-r-full" />
@@ -428,9 +427,8 @@ function Shares() {
           {shares.map((share) => (
             <div
               key={share.id}
-              className={`p-5 rounded-xl border bg-card transition-all hover:shadow-md ${
-                share.enabled ? "border-border hover:border-primary/30" : "border-border/50 opacity-60"
-              }`}
+              className={`p-5 rounded-xl border bg-card transition-all hover:shadow-md ${share.enabled ? "border-border hover:border-primary/30" : "border-border/50 opacity-60"
+                }`}
             >
               <div className="flex justify-between items-start gap-4">
                 <div className="flex-1 min-w-0">
@@ -601,7 +599,7 @@ function Settings({ appVersion, latestVersion, hasUpdate }: { appVersion: string
                         },
                       });
                       count++;
-                    } catch (_) {}
+                    } catch (_) { }
                   }
                   alert(`Imported ${count} shares. Go to the Shares tab to manage them.`);
                   invoke("get_system_shares").then((res) => setSystemShares(res as typeof systemShares)).catch(console.error);
