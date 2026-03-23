@@ -4,8 +4,7 @@ A modern Windows desktop application that intelligently manages SMB mapped drive
 
 ## Features
 
-- **Dynamic mapping and unmapping**: Automatically manages drives based on network changes.
-- **Profile association**: Assign specific network shares to designated Wi-Fi connections or DNS structures.
+- **Dynamic mapping and unmapping**: Automatically manages drives based on host reachability.
 - **Deep Windows API integration**: Zero dependency system mappings preventing the need for complex PowerShell or batch loops.
 - **Secure secret management**: Fully utilises native Windows Credential Manager to protect user secrets.
 
@@ -28,7 +27,7 @@ For a detailed breakdown of the internal systems, refer to the [Architecture Doc
 
 ## Configuration
 
-Detailed configuration mechanisms regarding Rules, Shares, and Profiles can be found in `docs/CONFIGURATION.md`.
+Detailed configuration mechanisms regarding Shares can be found in `docs/CONFIGURATION.md`.
 
 ## Security
 
