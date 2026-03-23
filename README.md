@@ -1,38 +1,37 @@
-# Roaming SMB Manager
+# EasySMB
 
-A modern Windows desktop application that intelligently manages SMB mapped drives based on network context, preventing Windows File Explorer freezes when NAS or SMB hosts become unreachable on foreign networks.
+![EasySMB User Interface](docs/screenshot.png)
+
+A simple Windows desktop app I built to manage SMB mapped drives. It maps and unmaps your network drives automatically based on whether they're actually reachable, which stops Windows File Explorer from constantly freezing when you take your laptop away from your home or office network.
 
 ## Features
 
-- **Dynamic mapping and unmapping**: Automatically manages drives based on host reachability.
-- **Deep Windows API integration**: Zero dependency system mappings preventing the need for complex PowerShell or batch loops.
-- **Secure secret management**: Fully utilises native Windows Credential Manager to protect user secrets.
+- **Auto-mapping & unmapping**: It checks if your host is online and handles the drive mapping automatically in the background.
+- **Native Windows integration**: No messy PowerShell scripts or scheduled tasks. It uses direct Windows APIs.
+- **Secure passwords**: EasySMB doesn't store your passwords. It just uses the native Windows Credential Manager.
 
-## Architecture and Stack
+## What's under the hood?
 
-- **Backend Core Engine**: Rust `tokio` driven background Orchestrator
-- **Desktop Wrapper**: Tauri 2
-- **Persistent Storage**: `rusqlite`
-- **UI Frontend**: React 18, Vite, Tailwind CSS with `shadcn` aesthetics
+- **Backend**: Rust (running an async Tokio background orchestrator)
+- **App framework**: Tauri 2
+- **Database**: SQLite (via `rusqlite`)
+- **Frontend**: React 18, Vite, and Tailwind CSS
 
-For a detailed breakdown of the internal systems, refer to the [Architecture Documentation](docs/ARCHITECTURE.md).
+If you want to know more about how it all works, check out the [Architecture Doc](docs/ARCHITECTURE.md).
 
-## Setup and Build Process
+## Building it yourself
 
-1. Ensure compliance with prerequisites including `rustc`, `cargo`, and `Node.js`
-2. Navigate to the frontend directory: `cd apps/desktop`
-3. Install UI dependencies: `npm install`
-4. Run locally for development purposes: `npm run tauri dev`
-5. Compile for release: `npm run tauri build`
+1. Make sure you have `rustc`, `cargo`, and `Node.js` installed.
+2. Hop into the frontend directory: `cd apps/desktop`
+3. Install the UI dependencies: `npm install`
+4. Run locally for testing: `npm run tauri dev`
+5. Compile the final `.exe`: `npm run tauri build`
 
-## Configuration
+## Configuration & Security
 
-Detailed configuration mechanisms regarding Shares can be found in `docs/CONFIGURATION.md`.
-
-## Security
-
-We leverage the operating system's native secure vaults. Check `docs/SECURITY.md` for more insight.
+- How shares work: see [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
+- How passwords and simple networking work: see [docs/SECURITY.md](docs/SECURITY.md).
 
 ## License
 
-MIT
+MIT - feel free to use and modify it!

@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { invoke } from "@tauri-apps/api/core";
+import { getVersion } from "@tauri-apps/api/app";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import {
   Activity, HardDrive, Settings as SettingsIcon,
@@ -22,8 +23,12 @@ interface ShareData {
 export default function App() {
   const [activeTab, setActiveTab] = useState("dashboard");
   const [starCount, setStarCount] = useState<number | null>(null);
+  const [appVersion, setAppVersion] = useState("1.0.0");
+  const [latestVersion, setLatestVersion] = useState<string | null>(null);
 
   useEffect(() => {
+    getVersion().then(setAppVersion).catch(console.error);
+
     fetch("https://api.github.com/repos/mathis-emaille/easy-smb")
       .then(res => res.json())
       .then(data => {
@@ -32,7 +37,18 @@ export default function App() {
         }
       })
       .catch(console.error);
+
+    fetch("https://api.github.com/repos/mathis-emaille/easy-smb/releases/latest")
+      .then(res => res.json())
+      .then(data => {
+        if (data.tag_name) {
+          setLatestVersion(data.tag_name.replace(/^v/, ''));
+        }
+      })
+      .catch(console.error);
   }, []);
+
+  const hasUpdate = Boolean(latestVersion && latestVersion !== appVersion && latestVersion.localeCompare(appVersion, undefined, { numeric: true, sensitivity: 'base' }) > 0);
 
   const tabs = [
     { id: "dashboard", label: "Dashboard", icon: Activity },
@@ -102,9 +118,16 @@ export default function App() {
                   </div>
                 )}
               </div>
-              <p className="text-[10px] text-sidebarFg/30 mt-1 group-hover:text-sidebarFg/50 transition-colors truncate">
-                mathis-emaille/easy-smb
-              </p>
+              <div className="flex items-center justify-between mt-1">
+                <p className="text-[10px] text-sidebarFg/30 group-hover:text-sidebarFg/50 transition-colors truncate">
+                  mathis-emaille/easy-smb
+                </p>
+                {hasUpdate && (
+                  <span className="text-[9px] bg-primary text-primaryForeground px-1.5 py-0.5 rounded-sm font-bold uppercase tracking-wider animate-pulse">
+                    Update
+                  </span>
+                )}
+              </div>
             </button>
 
             {/* Version island */}
@@ -113,7 +136,12 @@ export default function App() {
                 <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
                 <span className="text-[11px] text-sidebarFg/50 font-medium">Agent Active</span>
               </div>
-              <p className="text-[10px] text-sidebarFg/30 mt-1 font-mono">v1.0.0</p>
+              <div className="flex items-center justify-between mt-1">
+                <p className="text-[10px] text-sidebarFg/30 font-mono">v{appVersion}</p>
+                {hasUpdate && (
+                  <p className="text-[10px] text-primary font-mono">v{latestVersion} available!</p>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -123,7 +151,7 @@ export default function App() {
         <div className="max-w-5xl mx-auto p-8">
           {activeTab === "dashboard" && <Dashboard />}
           {activeTab === "shares" && <Shares />}
-          {activeTab === "settings" && <Settings />}
+          {activeTab === "settings" && <Settings appVersion={appVersion} latestVersion={latestVersion} hasUpdate={hasUpdate} />}
         </div>
       </div>
     </div>
@@ -151,7 +179,7 @@ function Modal({ title, children, onClose }: { title: string; children: React.Re
   );
 }
 
-function Badge({ children, variant = "default" }: { children: React.ReactNode; variant?: "default" | "success" | "warning" | "destructive" | "primary" | "muted" }) {
+function Badge({ children, variant = "default", className = "", onClick }: { children: React.ReactNode; variant?: "default" | "success" | "warning" | "destructive" | "primary" | "muted"; className?: string; onClick?: () => void }) {
   const styles: Record<string, string> = {
     default: "bg-muted text-mutedForeground",
     success: "bg-success/15 text-success",
@@ -161,7 +189,7 @@ function Badge({ children, variant = "default" }: { children: React.ReactNode; v
     muted: "bg-muted/50 text-mutedForeground",
   };
   return (
-    <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-semibold rounded-md ${styles[variant]}`}>
+    <span onClick={onClick} className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-semibold rounded-md ${styles[variant]} ${className}`}>
       {children}
     </span>
   );
@@ -511,7 +539,7 @@ function Shares() {
   );
 }
 
-function Settings() {
+function Settings({ appVersion, latestVersion, hasUpdate }: { appVersion: string, latestVersion: string | null, hasUpdate: boolean | null }) {
   const [systemShares, setSystemShares] = useState<{ drive_letter: string; unc_path: string }[]>([]);
 
   useEffect(() => {
@@ -540,8 +568,13 @@ function Settings() {
             Intelligent network drive manager that automatically maps and unmaps SMB shares based on reachability. Eliminates File Explorer freezes caused by unreachable shares.
           </p>
           <div className="flex gap-3 items-center">
-            <Badge variant="muted">v1.0.0</Badge>
+            <Badge variant="muted">v{appVersion}</Badge>
             <Badge variant="success"><div className="w-1.5 h-1.5 rounded-full bg-success" /> Agent Running</Badge>
+            {hasUpdate && (
+              <Badge variant="primary" className="cursor-pointer" onClick={() => openUrl("https://github.com/mathis-emaille/easy-smb/releases/latest")}>
+                Update v{latestVersion} Available
+              </Badge>
+            )}
           </div>
         </section>
 
@@ -634,11 +667,6 @@ function Settings() {
                 <span className={`text-[13px] font-mono ${item.highlight ? "text-success" : "text-foreground"}`}>{item.value}</span>
               </div>
             ))}
-          </div>
-          <div className="mt-5 flex justify-end">
-            <button className="px-4 py-2 bg-secondary text-secondaryForeground border border-border rounded-lg text-[13px] hover:bg-muted font-medium transition-colors flex items-center gap-2">
-              <Download size={14} /> Export Diagnostics
-            </button>
           </div>
         </section>
       </div>
