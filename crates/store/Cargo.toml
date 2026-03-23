@@ -1,0 +1,11 @@
+[package]
+name = "store"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rusqlite = { version = "0.31", features = ["bundled"] }
+model = { path = "../model" }
+diagnostics = { path = "../diagnostics" }
+thiserror = "1.0"
+uuid = { version = "1.7", features = ["v4"] }

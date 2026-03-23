@@ -1,0 +1,23 @@
+# Rust paths
+/target
+Cargo.lock
+
+# Node.js paths
+/apps/desktop/node_modules
+/apps/desktop/dist
+/apps/desktop/.eslintcache
+package-lock.json
+
+# Tauri paths
+/apps/desktop/src-tauri/target
+
+# Database paths
+*.db
+*.sqlite
+*.sqlite-journal
+
+# Editor paths
+/.vscode
+.idea/
+*.swp
+.DS_Store
